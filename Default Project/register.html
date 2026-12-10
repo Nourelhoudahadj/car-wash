@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your AURUM Auto Spa account to book and manage your car care appointments.">
+  <title>Create Account | AURUM Auto Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+  <div id="site-header-mount"></div>
+
+  <main class="auth-page">
+    <div class="auth-layout">
+      <div class="auth-side" style="background-image: linear-gradient(180deg, rgba(11,12,15,0.35) 0%, rgba(11,12,15,0.8) 100%), url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=1200&q=80');">
+        <div class="auth-side-content">
+          <p class="eyebrow">Join AURUM</p>
+          <h2>Premium care,<br><span class="accent">on your terms.</span></h2>
+          <p>Create an account to book faster, track your appointments, and keep your car care history in one place.</p>
+          <ul class="auth-perks">
+            <li><i class="fa-solid fa-check"></i> Book appointments in seconds</li>
+            <li><i class="fa-solid fa-check"></i> View upcoming & past bookings</li>
+            <li><i class="fa-solid fa-check"></i> Manage your personal details</li>
+          </ul>
+        </div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <p class="eyebrow">Get Started</p>
+            <h1>Create account</h1>
+            <p>It only takes a moment.</p>
+          </div>
+
+          <div id="register-global-error" class="form-error" style="display:none; margin-bottom:16px; padding:12px 14px; background:rgba(224,90,90,0.08); border:1px solid rgba(224,90,90,0.2); border-radius:8px;"></div>
+
+          <form id="register-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="reg-name">Full Name <span class="req">*</span></label>
+              <div class="input-icon-wrap">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="text" class="form-control" id="reg-name" placeholder="Your full name" autocomplete="name" required>
+              </div>
+              <span class="form-error" id="err-reg-name"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email Address <span class="req">*</span></label>
+              <div class="input-icon-wrap">
+                <i class="fa-regular fa-envelope input-icon"></i>
+                <input type="email" class="form-control" id="reg-email" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+              <span class="form-error" id="err-reg-email"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Phone Number <span class="req">*</span></label>
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-phone input-icon"></i>
+                <input type="tel" class="form-control" id="reg-phone" placeholder="+213 555 00 00 00" autocomplete="tel" required>
+              </div>
+              <span class="form-error" id="err-reg-phone"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reg-password">Password <span class="req">*</span></label>
+                <div class="input-icon-wrap has-toggle">
+                  <i class="fa-solid fa-lock input-icon"></i>
+                  <input type="password" class="form-control" id="reg-password" placeholder="Min. 8 characters" autocomplete="new-password" required>
+                  <button type="button" class="toggle-pass" data-toggle="reg-password" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                </div>
+                <span class="form-error" id="err-reg-password"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-confirm">Confirm Password <span class="req">*</span></label>
+                <div class="input-icon-wrap has-toggle">
+                  <i class="fa-solid fa-lock input-icon"></i>
+                  <input type="password" class="form-control" id="reg-confirm" placeholder="Repeat password" autocomplete="new-password" required>
+                  <button type="button" class="toggle-pass" data-toggle="reg-confirm" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                </div>
+                <span class="form-error" id="err-reg-confirm"></span>
+              </div>
+            </div>
+            <p class="form-hint" style="margin-top:-8px; margin-bottom:20px;">Use at least 8 characters, including a letter and a number.</p>
+            <button type="submit" class="btn btn-primary btn-block" id="register-submit">Create Account</button>
+          </form>
+
+          <p class="auth-alt">Already have an account? <a href="login.html" id="go-login">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

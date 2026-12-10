@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book your car wash or detailing appointment at AURUM Auto Spa. Choose a service, pick a time, and confirm online.">
+  <title>Book an Appointment | AURUM Auto Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="booking">
+  <div id="site-header-mount"></div>
+
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image: linear-gradient(90deg, rgba(11,12,15,0.94) 0%, rgba(11,12,15,0.78) 45%, rgba(11,12,15,0.55) 100%), url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1600&q=80');" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-hero-content">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>Booking</span>
+        </div>
+        <p class="eyebrow">Book an Appointment</p>
+        <h1>Reserve your <span class="accent">perfect shine.</span></h1>
+        <p>Choose your service, pick a time that works for you, and we'll have your car looking its best.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="booking-layout">
+        <div class="booking-panel reveal">
+          <h2 class="panel-title">Appointment Details</h2>
+          <p class="panel-sub">Fill in the details below. We'll confirm your booking instantly.</p>
+
+          <form id="booking-form" novalidate>
+            <!-- Service -->
+            <div class="form-section">
+              <div class="form-section-title"><span class="step">1</span> Select Service & Vehicle</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="service-select">Service <span class="req">*</span></label>
+                  <select class="form-control" id="service-select" required>
+                    <option value="">Select a service</option>
+                  </select>
+                  <span class="form-error" id="err-service"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="vehicle-type">Vehicle Type <span class="req">*</span></label>
+                  <select class="form-control" id="vehicle-type" required>
+                    <option value="">Select vehicle type</option>
+                    <option value="Sedan">Sedan</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Hatchback">Hatchback</option>
+                    <option value="Pickup">Pickup / Truck</option>
+                    <option value="Coupe">Coupe / Sports</option>
+                    <option value="Van">Van / Minivan</option>
+                  </select>
+                  <span class="form-error" id="err-vehicle"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Date & Time -->
+            <div class="form-section">
+              <div class="form-section-title"><span class="step">2</span> Choose Date & Time</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="booking-date">Preferred Date <span class="req">*</span></label>
+                  <input type="date" class="form-control" id="booking-date" required>
+                  <span class="form-hint" id="date-hint">Select an available working day.</span>
+                  <span class="form-error" id="err-date"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Selected Time <span class="req">*</span></label>
+                  <input type="text" class="form-control" id="booking-time-display" placeholder="Choose a slot below" readonly>
+                  <input type="hidden" id="booking-time" value="">
+                  <span class="form-error" id="err-time"></span>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Available Time Slots</label>
+                <div class="slots-grid" id="slots-grid">
+                  <div class="slots-empty">Select a date to see available time slots.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer info -->
+            <div class="form-section">
+              <div class="form-section-title"><span class="step">3</span> Your Information</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="customer-name">Full Name <span class="req">*</span></label>
+                  <input type="text" class="form-control" id="customer-name" placeholder="Your full name" required autocomplete="name">
+                  <span class="form-error" id="err-name"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="customer-phone">Phone Number <span class="req">*</span></label>
+                  <input type="tel" class="form-control" id="customer-phone" placeholder="+213 555 00 00 00" required autocomplete="tel">
+                  <span class="form-error" id="err-phone"></span>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="booking-notes">Additional Notes <span style="color:var(--ink-dim); font-weight:500;">(optional)</span></label>
+                <textarea class="form-control" id="booking-notes" placeholder="Any special requests? (e.g., pet hair removal, focus on wheels...)" rows="4"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="booking-submit">Confirm Booking <i class="fa-solid fa-arrow-right"></i></button>
+              <p class="muted" style="font-size:12px;">By booking, you agree to our service terms.</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Summary -->
+        <aside class="summary-card reveal reveal-delay-1">
+          <h3>Booking Summary</h3>
+          <div class="summary-service">
+            <img class="summary-service-img" id="summary-img" src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=400&q=70" alt="Selected service">
+            <div>
+              <div class="summary-service-name" id="summary-service-name">Select a service</div>
+              <div class="summary-service-meta" id="summary-service-meta">Choose a service to see details</div>
+            </div>
+          </div>
+          <div class="summary-rows">
+            <div class="summary-row"><span class="label">Vehicle</span><span class="value" id="summary-vehicle">—</span></div>
+            <div class="summary-row"><span class="label">Date</span><span class="value" id="summary-date">—</span></div>
+            <div class="summary-row"><span class="label">Time</span><span class="value" id="summary-time">—</span></div>
+            <div class="summary-row"><span class="label">Duration</span><span class="value" id="summary-duration">—</span></div>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-total">
+            <span class="label">Total</span>
+            <span class="value" id="summary-price">0 DZD</span>
+          </div>
+          <a href="services.html" class="btn btn-outline btn-block" style="justify-content:center;">Browse Services</a>
+          <div class="summary-note">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>You can cancel or reschedule by contacting us. Payment is made at the location after service.</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Modal -->
+  <div class="modal" id="booking-success-modal" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-body" style="text-align:center; padding: 40px 32px;">
+        <div style="width:68px;height:68px;border-radius:50%;background:rgba(62,207,142,0.12);color:#3ecf8e;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 20px;">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 style="font-family:'Sora',sans-serif;font-size:26px;font-weight:800;margin-bottom:10px;">Booking Confirmed!</h3>
+        <p style="color:var(--ink-muted); font-size:14px; line-height:1.8; margin-bottom:24px;" id="success-message">Your appointment has been received. We'll be ready for you.</p>
+        <div style="background:#111318;border:1px solid var(--line);border-radius:10px;padding:18px;text-align:left;margin-bottom:24px;">
+          <div class="summary-row" style="margin-bottom:10px;"><span class="label">Booking Ref</span><span class="value" id="success-ref">—</span></div>
+          <div class="summary-row" style="margin-bottom:10px;"><span class="label">Service</span><span class="value" id="success-service">—</span></div>
+          <div class="summary-row" style="margin-bottom:10px;"><span class="label">Date & Time</span><span class="value" id="success-datetime">—</span></div>
+          <div class="summary-row"><span class="label">Total</span><span class="value" id="success-total" style="color:var(--accent-2);">—</span></div>
+        </div>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a href="index.html" class="btn btn-outline">Back to Home</a>
+          <a href="account.html" class="btn btn-primary" id="success-account-link">View My Bookings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

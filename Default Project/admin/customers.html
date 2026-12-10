@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage customers - AURUM Admin">
+  <title>Customers | AURUM Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body" data-admin-page="customers">
+  <div class="admin-app">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="admin-main">
+      <header class="admin-topbar" id="admin-topbar"></header>
+      <main class="admin-content">
+        <div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0,1fr));">
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">Total Customers</div><div class="kpi-icon blue"><i class="fa-solid fa-users"></i></div></div>
+            <div class="kpi-value" id="cust-total">0</div>
+            <div class="kpi-meta">Registered accounts</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">With Bookings</div><div class="kpi-icon green"><i class="fa-regular fa-calendar-check"></i></div></div>
+            <div class="kpi-value" id="cust-active">0</div>
+            <div class="kpi-meta">Customers who have booked</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">Total Customer Spend</div><div class="kpi-icon amber"><i class="fa-solid fa-coins"></i></div></div>
+            <div class="kpi-value" id="cust-spend" style="font-size:26px;">0 DZD</div>
+            <div class="kpi-meta">From completed bookings</div>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>Customer List</h2>
+              <p>Registered customers and their booking activity.</p>
+            </div>
+          </div>
+          <div class="admin-panel-body">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-input-wrap">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" class="form-control" id="customer-search" placeholder="Search name, email, phone...">
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <span class="muted" style="font-size:13px;" id="customers-count"></span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Joined</th>
+                    <th>Bookings</th>
+                    <th>Total Spent</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Customer Detail Modal -->
+  <div class="modal" id="customer-modal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="customer-modal-title">Customer Details</h3>
+          <p id="customer-modal-sub">Profile and booking history.</p>
+        </div>
+        <button class="modal-close" id="customer-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid" id="customer-detail-grid" style="margin-bottom:24px;"></div>
+        <h4 style="font-size:15px; font-weight:700; margin-bottom:14px;">Booking History</h4>
+        <div class="table-wrap">
+          <table class="data-table" style="min-width:560px;">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="customer-bookings-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="customer-delete-btn"><i class="fa-solid fa-trash"></i> Delete Customer</button>
+        <div style="flex:1"></div>
+        <button class="btn btn-ghost" id="customer-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-customers.js"></script>
+</body>
+</html>

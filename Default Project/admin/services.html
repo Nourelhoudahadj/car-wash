@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage services - AURUM Admin">
+  <title>Services | AURUM Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body" data-admin-page="services">
+  <div class="admin-app">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="admin-main">
+      <header class="admin-topbar" id="admin-topbar"></header>
+      <main class="admin-content">
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>Service Menu</h2>
+              <p>Add, edit, and manage the services shown on your website.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="add-service-btn"><i class="fa-solid fa-plus"></i> Add Service</button>
+          </div>
+          <div class="admin-panel-body" style="padding-bottom:0;">
+            <div class="toolbar" style="margin-bottom:0;">
+              <div class="toolbar-left">
+                <div class="search-input-wrap">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" class="form-control" id="service-search" placeholder="Search services...">
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <span class="muted" style="font-size:13px;" id="services-count"></span>
+              </div>
+            </div>
+          </div>
+          <div class="service-admin-list" id="services-admin-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Service Modal -->
+  <div class="modal" id="service-modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="service-modal-title">Add Service</h3>
+          <p>Set the details customers will see on the website.</p>
+        </div>
+        <button class="modal-close" id="service-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="service-form" novalidate>
+          <input type="hidden" id="service-id">
+          <div class="form-group">
+            <label class="form-label" for="service-name">Service Name <span class="req">*</span></label>
+            <input type="text" class="form-control" id="service-name" placeholder="e.g. Premium Wash" required>
+            <span class="form-error" id="err-svc-name"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="service-desc">Description <span class="req">*</span></label>
+            <textarea class="form-control" id="service-desc" rows="4" placeholder="Describe what's included..." required></textarea>
+            <span class="form-error" id="err-svc-desc"></span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="service-price">Price (DZD) <span class="req">*</span></label>
+              <input type="number" class="form-control" id="service-price" min="0" step="50" placeholder="e.g. 3500" required>
+              <span class="form-error" id="err-svc-price"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="service-duration">Duration (minutes) <span class="req">*</span></label>
+              <input type="number" class="form-control" id="service-duration" min="10" step="5" placeholder="e.g. 60" required>
+              <span class="form-error" id="err-svc-duration"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="service-image">Image URL <span class="req">*</span></label>
+            <input type="url" class="form-control" id="service-image" placeholder="https://..." required>
+            <span class="form-hint">Use a direct image URL (Unsplash or your own hosted image).</span>
+            <span class="form-error" id="err-svc-image"></span>
+          </div>
+          <div style="display:flex; gap:24px; flex-wrap:wrap; margin-top:6px;">
+            <label class="form-check"><input type="checkbox" id="service-active" checked> <span>Active (visible on website)</span></label>
+            <label class="form-check"><input type="checkbox" id="service-featured"> <span>Featured</span></label>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="service-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" id="service-save-btn">Save Service</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-services.js"></script>
+</body>
+</html>

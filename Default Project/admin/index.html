@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURUM Auto Spa admin dashboard overview.">
+  <title>Dashboard | AURUM Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body" data-admin-page="dashboard">
+  <div class="admin-app">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="admin-main">
+      <header class="admin-topbar" id="admin-topbar"></header>
+      <main class="admin-content">
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Total Bookings</div>
+              </div>
+              <div class="kpi-icon blue"><i class="fa-regular fa-calendar-check"></i></div>
+            </div>
+            <div class="kpi-value" id="kpi-total">0</div>
+            <div class="kpi-meta" id="kpi-total-meta">All time</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Today's Bookings</div>
+              </div>
+              <div class="kpi-icon amber"><i class="fa-solid fa-calendar-day"></i></div>
+            </div>
+            <div class="kpi-value" id="kpi-today">0</div>
+            <div class="kpi-meta" id="kpi-today-meta">Scheduled for today</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Pending</div>
+              </div>
+              <div class="kpi-icon purple"><i class="fa-regular fa-clock"></i></div>
+            </div>
+            <div class="kpi-value" id="kpi-pending">0</div>
+            <div class="kpi-meta">Awaiting confirmation</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Completed</div>
+              </div>
+              <div class="kpi-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            </div>
+            <div class="kpi-value" id="kpi-completed">0</div>
+            <div class="kpi-meta" id="kpi-completed-meta">Successfully finished</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Cancelled</div>
+              </div>
+              <div class="kpi-icon red"><i class="fa-regular fa-circle-xmark"></i></div>
+            </div>
+            <div class="kpi-value" id="kpi-cancelled">0</div>
+            <div class="kpi-meta">Bookings cancelled</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Total Revenue</div>
+              </div>
+              <div class="kpi-icon green"><i class="fa-solid fa-coins"></i></div>
+            </div>
+            <div class="kpi-value" id="kpi-revenue" style="font-size:26px;">0 DZD</div>
+            <div class="kpi-meta">From completed bookings</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Monthly Revenue</div>
+              </div>
+              <div class="kpi-icon blue"><i class="fa-solid fa-chart-simple"></i></div>
+            </div>
+            <div class="kpi-value" id="kpi-monthly" style="font-size:26px;">0 DZD</div>
+            <div class="kpi-meta" id="kpi-monthly-meta">This month</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label">Active Services</div>
+              </div>
+              <div class="kpi-icon amber"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+            </div>
+            <div class="kpi-value" id="kpi-services">0</div>
+            <div class="kpi-meta">Available for booking</div>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <!-- Revenue chart -->
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div>
+                <h2>Revenue Overview</h2>
+                <p>Monthly revenue from completed bookings (last 6 months).</p>
+              </div>
+            </div>
+            <div class="admin-panel-body">
+              <div class="chart-wrap">
+                <div class="chart-bars" id="revenue-chart">
+                  <!-- bars -->
+                </div>
+                <div class="chart-legend">
+                  <span><span class="legend-dot"></span> Completed booking revenue</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status breakdown -->
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div>
+                <h2>Booking Status</h2>
+                <p>Current breakdown by status.</p>
+              </div>
+            </div>
+            <div class="admin-panel-body">
+              <div class="stat-list" id="status-breakdown">
+                <!-- JS -->
+              </div>
+              <div style="margin-top:24px;">
+                <div style="font-size:12px; color:var(--ink-muted); margin-bottom:10px;">Completion rate</div>
+                <div style="height:10px; background:#1a1d24; border-radius:999px; overflow:hidden; border:1px solid var(--line);">
+                  <div id="completion-bar" style="height:100%; width:0%; background:linear-gradient(90deg,#2d8cff,#5bb0ff); border-radius:999px; transition:width .6s ease;"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:12px; color:var(--ink-muted);">
+                  <span id="completion-label">0% completed</span>
+                  <span id="completion-count">0 / 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent bookings -->
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>Recent Bookings</h2>
+              <p>The latest appointments across your business.</p>
+            </div>
+            <a href="bookings.html" class="btn btn-outline btn-sm">View All</a>
+          </div>
+          <div class="admin-panel-body no-pad">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ref</th>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-bookings-body">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact AURUM Auto Spa in Algiers. Get in touch, find our location, or book your next car wash appointment.">
+  <title>Contact Us | AURUM Auto Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+  <div id="site-header-mount"></div>
+
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image: linear-gradient(90deg, rgba(11,12,15,0.94) 0%, rgba(11,12,15,0.78) 45%, rgba(11,12,15,0.55) 100%), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80');" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-hero-content">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>Contact</span>
+        </div>
+        <p class="eyebrow">Contact Us</p>
+        <h1>Let's get your car <span class="accent">looking its best.</span></h1>
+        <p>Have a question or need a custom quote? We're here to help. Reach out or drop by the spa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-info-panel reveal">
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h3>Visit Us</h3>
+              <p id="contact-address">12 Boulevard Mohamed V, Algiers, Algeria</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <h3>Call Us</h3>
+              <p><a id="contact-phone" href="tel:+213555123456">+213 555 12 34 56</a></p>
+              <p style="margin-top:4px; font-size:12px; color:var(--ink-dim);">We're happy to help during working hours.</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <h3>Email Us</h3>
+              <p><a id="contact-email" href="mailto:contact@aurumautospa.dz">contact@aurumautospa.dz</a></p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fa-regular fa-clock"></i></div>
+            <div>
+              <h3>Working Hours</h3>
+              <p id="contact-hours">Monday - Saturday: 08:00 - 18:00</p>
+              <p id="contact-closed" style="margin-top:4px;">Sunday: Closed</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-panel reveal reveal-delay-1">
+          <h2 class="panel-title">Send Us a Message</h2>
+          <p class="panel-sub">Fill out the form and our team will get back to you as soon as possible.</p>
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="c-name">Full Name <span class="req">*</span></label>
+                <input type="text" class="form-control" id="c-name" placeholder="Your name" required>
+                <span class="form-error" id="err-c-name"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-phone">Phone Number <span class="req">*</span></label>
+                <input type="tel" class="form-control" id="c-phone" placeholder="+213 555 00 00 00" required>
+                <span class="form-error" id="err-c-phone"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-email">Email Address <span style="color:var(--ink-dim);font-weight:500;">(optional)</span></label>
+              <input type="email" class="form-control" id="c-email" placeholder="you@example.com">
+              <span class="form-error" id="err-c-email"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-subject">Subject <span class="req">*</span></label>
+              <select class="form-control" id="c-subject">
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Booking Question">Booking Question</option>
+                <option value="Custom Quote">Custom Quote / Fleet</option>
+                <option value="Feedback">Feedback</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-message">Message <span class="req">*</span></label>
+              <textarea class="form-control" id="c-message" rows="5" placeholder="How can we help you?" required></textarea>
+              <span class="form-error" id="err-c-message"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" id="contact-submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:28px;">
+        <p class="eyebrow reveal">Find Us</p>
+        <h2 class="section-title reveal" style="font-size:clamp(28px,4vw,40px);">Come visit the spa.</h2>
+      </div>
+      <div class="map-frame reveal" id="map-frame" style="padding:0; overflow:hidden; height:auto; display:block;">
+        <iframe id="map-iframe" title="AURUM Auto Spa location" src="https://www.google.com/maps?q=12+Boulevard+Mohamed+V+Algiers+Algeria&output=embed" style="width:100%; height:420px; border:0; display:block; filter: grayscale(100%) invert(92%) contrast(85%);" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div style="padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px solid var(--line); background:#111318;">
+          <div style="display:flex; align-items:center; gap:10px; color:var(--ink-muted); font-size:14px;">
+            <i class="fa-solid fa-location-dot" style="color:var(--accent-2);"></i>
+            <span id="map-address">12 Boulevard Mohamed V, Algiers, Algeria</span>
+          </div>
+          <a id="map-link" href="https://www.google.com/maps/search/?api=1&query=12+Boulevard+Mohamed+V+Algiers+Algeria" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

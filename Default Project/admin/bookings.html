@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage bookings - AURUM Admin">
+  <title>Bookings | AURUM Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body" data-admin-page="bookings">
+  <div class="admin-app">
+    <aside class="admin-sidebar" id="admin-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="admin-main">
+      <header class="admin-topbar" id="admin-topbar"></header>
+      <main class="admin-content">
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>All Bookings</h2>
+              <p>Search, filter, and manage customer appointments.</p>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <div class="view-toggle" id="view-toggle">
+                <button type="button" class="active" data-view="table"><i class="fa-solid fa-table-list"></i> Table</button>
+                <button type="button" data-view="calendar"><i class="fa-regular fa-calendar"></i> Calendar</button>
+              </div>
+            </div>
+          </div>
+          <div class="admin-panel-body">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-input-wrap">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" class="form-control" id="booking-search" placeholder="Search customer, phone, ref...">
+                </div>
+                <select class="form-control filter-select" id="filter-status">
+                  <option value="all">All Statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+                <select class="form-control filter-select" id="filter-service">
+                  <option value="all">All Services</option>
+                </select>
+                <input type="date" class="form-control filter-select" id="filter-date">
+              </div>
+              <div class="toolbar-right">
+                <button class="btn btn-ghost btn-sm" id="clear-filters"><i class="fa-solid fa-xmark"></i> Clear</button>
+              </div>
+            </div>
+
+            <!-- Table View -->
+            <div id="bookings-table-view">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ref</th>
+                      <th>Customer</th>
+                      <th>Service</th>
+                      <th>Vehicle</th>
+                      <th>Date</th>
+                      <th>Time</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                      <th style="text-align:right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bookings-tbody"></tbody>
+                </table>
+              </div>
+              <div id="bookings-count" style="margin-top:14px; font-size:12px; color:var(--ink-muted);"></div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="bookings-calendar-view" style="display:none;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; flex-wrap:wrap;">
+                <div class="calendar-controls">
+                  <button class="icon-btn" id="cal-prev" aria-label="Previous month" style="border:1px solid var(--line-strong);"><i class="fa-solid fa-chevron-left"></i></button>
+                  <div class="calendar-month-label" id="cal-month-label">Month</div>
+                  <button class="icon-btn" id="cal-next" aria-label="Next month" style="border:1px solid var(--line-strong);"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="cal-today">Today</button>
+              </div>
+              <div class="calendar-grid" id="calendar-grid"></div>
+              <div style="margin-top:14px; display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--ink-muted);">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f0b45c;margin-right:6px;"></span>Pending</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2d8cff;margin-right:6px;"></span>Confirmed</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#a777ff;margin-right:6px;"></span>In Progress</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#3ecf8e;margin-right:6px;"></span>Completed</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#8a909a;margin-right:6px;"></span>Cancelled</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Booking Detail/Edit Modal -->
+  <div class="modal" id="booking-modal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="booking-modal-title">Booking Details</h3>
+          <p id="booking-modal-sub">View and manage this appointment.</p>
+        </div>
+        <button class="modal-close" id="booking-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid" id="booking-detail-grid" style="margin-bottom:24px;"></div>
+        <div style="border-top:1px solid var(--line); padding-top:24px;">
+          <h4 style="font-size:15px; font-weight:700; margin-bottom:16px;">Update Booking</h4>
+          <form id="booking-edit-form" novalidate>
+            <input type="hidden" id="edit-booking-id">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="edit-status">Status</label>
+                <select class="form-control" id="edit-status">
+                  <option value="pending">Pending</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="edit-service">Service</label>
+                <select class="form-control" id="edit-service"></select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="edit-date">Date</label>
+                <input type="date" class="form-control" id="edit-date">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="edit-time">Time</label>
+                <input type="time" class="form-control" id="edit-time">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="edit-name">Customer Name</label>
+                <input type="text" class="form-control" id="edit-name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="edit-phone">Phone</label>
+                <input type="tel" class="form-control" id="edit-phone">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="edit-vehicle">Vehicle Type</label>
+                <select class="form-control" id="edit-vehicle">
+                  <option value="Sedan">Sedan</option>
+                  <option value="SUV">SUV</option>
+                  <option value="Hatchback">Hatchback</option>
+                  <option value="Pickup">Pickup / Truck</option>
+                  <option value="Coupe">Coupe / Sports</option>
+                  <option value="Van">Van / Minivan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="edit-price">Price (DZD)</label>
+                <input type="number" class="form-control" id="edit-price" min="0" step="50">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-notes">Notes</label>
+              <textarea class="form-control" id="edit-notes" rows="3"></textarea>
+            </div>
+            <span class="form-error" id="edit-booking-error"></span>
+          </form>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="booking-delete-btn"><i class="fa-solid fa-trash"></i> Delete</button>
+        <div style="flex:1"></div>
+        <button class="btn btn-ghost" id="booking-cancel-btn">Close</button>
+        <button class="btn btn-primary" id="booking-save-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-common.js"></script>
+  <script src="../js/admin-bookings.js"></script>
+</body>
+</html>

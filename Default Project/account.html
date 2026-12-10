@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your AURUM Auto Spa bookings and account details.">
+  <title>My Account | AURUM Auto Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="account">
+  <div id="site-header-mount"></div>
+
+  <section class="page-hero" style="padding-bottom:48px;">
+    <div class="page-hero-bg" style="background-image: linear-gradient(90deg, rgba(11,12,15,0.95) 0%, rgba(11,12,15,0.82) 50%, rgba(11,12,15,0.65) 100%), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80');" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-hero-content">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+          <span>My Account</span>
+        </div>
+        <p class="eyebrow">My Account</p>
+        <h1>Welcome back, <span class="accent" id="account-first-name">Customer</span>.</h1>
+        <p>Manage your appointments and personal details in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:48px;">
+    <div class="container">
+      <div class="account-layout">
+        <aside class="account-sidebar reveal">
+          <div class="account-user">
+            <div class="account-avatar" id="account-avatar">A</div>
+            <div>
+              <div class="account-user-name" id="account-user-name">Customer</div>
+              <div class="account-user-email" id="account-user-email">email@example.com</div>
+            </div>
+          </div>
+          <nav class="account-nav">
+            <a href="#" class="active" data-tab="bookings"><i class="fa-regular fa-calendar"></i> My Bookings</a>
+            <a href="#" data-tab="profile"><i class="fa-regular fa-user"></i> Profile Settings</a>
+            <a href="booking.html"><i class="fa-solid fa-plus"></i> New Booking</a>
+            <button type="button" id="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</button>
+          </nav>
+        </aside>
+
+        <div class="account-main">
+          <!-- Stats -->
+          <div class="account-stats reveal">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Upcoming</div>
+              <div class="mini-stat-value accent" id="stat-upcoming">0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Completed</div>
+              <div class="mini-stat-value" id="stat-completed">0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Total Spent</div>
+              <div class="mini-stat-value" id="stat-spent">0 DZD</div>
+            </div>
+          </div>
+
+          <!-- Bookings -->
+          <div class="panel-card reveal" id="tab-bookings">
+            <div class="panel-card-header">
+              <div>
+                <h2>My Bookings</h2>
+                <p>View and manage your appointments.</p>
+              </div>
+              <a href="booking.html" class="btn btn-primary btn-sm">New Booking</a>
+            </div>
+            <div class="panel-card-body">
+              <div class="booking-list" id="account-bookings-list">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile -->
+          <div class="panel-card reveal" id="tab-profile" style="display:none;">
+            <div class="panel-card-header">
+              <div>
+                <h2>Profile Settings</h2>
+                <p>Update your personal information.</p>
+              </div>
+            </div>
+            <div class="panel-card-body">
+              <form id="profile-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="profile-name">Full Name</label>
+                    <input type="text" class="form-control" id="profile-name" required>
+                    <span class="form-error" id="err-profile-name"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profile-email">Email Address</label>
+                    <input type="email" class="form-control" id="profile-email" required>
+                    <span class="form-error" id="err-profile-email"></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profile-phone">Phone Number</label>
+                  <input type="tel" class="form-control" id="profile-phone" required>
+                  <span class="form-error" id="err-profile-phone"></span>
+                </div>
+                <div style="border-top:1px solid var(--line); margin: 24px 0; padding-top: 24px;">
+                  <h3 style="font-size:16px; font-weight:700; margin-bottom:6px;">Change Password</h3>
+                  <p class="muted" style="font-size:13px; margin-bottom:18px;">Leave blank to keep your current password.</p>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="profile-password">New Password</label>
+                      <input type="password" class="form-control" id="profile-password" placeholder="Min. 8 characters">
+                      <span class="form-error" id="err-profile-password"></span>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="profile-confirm">Confirm New Password</label>
+                      <input type="password" class="form-control" id="profile-confirm" placeholder="Repeat new password">
+                      <span class="form-error" id="err-profile-confirm"></span>
+                    </div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" id="profile-save">Save Changes</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>
